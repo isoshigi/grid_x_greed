@@ -1,0 +1,78 @@
+import type { Facility, Resource } from '@/types'
+import { defineStore } from 'pinia'
+import { ref, computed } from 'vue'
+
+export const useCompanyStore = defineStore('company', () => {
+    const resources = ref<Record<string, Resource>>({})
+    const facilities = ref<Record<string, Facility>>({})
+    let priceInflationRate: number
+
+    function initCompanyStore(newResources: Record<string, Resource>, newFacilities: Record<string, Facility>, newPriceInflationRate: number) {
+        resources.value = structuredClone(newResources)
+        facilities.value = structuredClone(newFacilities)
+        priceInflationRate = newPriceInflationRate
+    }
+
+    function addResource(resourceToAdd: Resource) {
+        const resource = resources.value[resourceToAdd.type.id]
+        if (!resource) {
+            resources.value[resourceToAdd.type.id] = structuredClone(resourceToAdd)
+        } else {
+            resource.amount += resourceToAdd.amount
+        }
+    }
+
+    function buyFacility(facilityId: string) {
+        const facility = facilities.value[facilityId]
+        if (!facility) {
+            console.warn(`Facility with id ${facilityId} not found`)
+            return
+        }
+        const priceResource = { ...facility.price }
+        priceResource.amount = -priceResource.amount
+        addResource(priceResource)
+        facility.amount += 1
+        facility.price.amount *= priceInflationRate
+        return
+    }
+
+    const totalProductions = computed<Record<string, Resource>>(() => {
+        const totals: Record<string, Resource> = {}
+        Object.values(facilities.value).forEach((f) => {
+            const prodTypeId = f.productionPerSec.type.id
+            const perUnit = f.productionPerSec.amount ?? 0
+            const totalForFacility = perUnit * (f.amount ?? 0)
+            const prev = totals[prodTypeId] ?? { type: f.productionPerSec.type, amount: 0 }
+            totals[prodTypeId] = {
+                type: f.productionPerSec.type,
+                amount: prev.amount + totalForFacility,
+            }
+        })
+        return totals
+    })
+
+    const totalConsumptions = computed<Record<string, Resource>>(() => {
+        const totals: Record<string, Resource> = {}
+        Object.values(facilities.value).forEach((f) => {
+            const consTypeId = f.consumptionPerSec.type.id
+            const perUnit = f.consumptionPerSec.amount ?? 0
+            const totalForFacility = perUnit * (f.amount ?? 0)
+            const prev = totals[consTypeId] ?? { type: f.consumptionPerSec.type, amount: 0 }
+            totals[consTypeId] = {
+                type: f.consumptionPerSec.type,
+                amount: prev.amount + totalForFacility,
+            }
+        })
+        return totals
+    })
+
+    return {
+        resources,
+        facilities,
+        initCompanyStore,
+        addResource,
+        buyFacility,
+        totalProductions,
+        totalConsumptions,
+    }
+})
