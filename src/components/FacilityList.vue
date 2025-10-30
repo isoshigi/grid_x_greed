@@ -11,14 +11,14 @@ const facilityIds = computed(() => Object.keys(facilities.value))
 </script>
 
 <template>
-    <div>
-        <h2>施設一覧</h2>
-        <FacilityCard
-            v-for="facilityId in facilityIds"
-            :key="facilityId"
-            :facilityId="facilityId"
-        />
-    </div>
+  <div>
+    <h2>施設一覧</h2>
+    <FacilityCard
+      v-for="facilityId in facilityIds"
+      :key="facilityId"
+      :facilityId="facilityId"
+    />
+  </div>
 </template>
 
 <style scoped></style>

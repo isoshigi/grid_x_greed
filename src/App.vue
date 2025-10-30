@@ -2,6 +2,7 @@
 import { loadAssets } from "@/util/assetLoader"
 import { startTick } from "@/util/tickStarter"
 import { onMounted } from "vue"
+import TheHeader from "./components/TheHeader.vue"
 import ResourceList from "./components/ResourceList.vue"
 import FacilityList from "./components/FacilityList.vue"
 
@@ -12,7 +13,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <h1>Grid x Greed</h1>
+  <TheHeader />
   <ResourceList />
   <FacilityList />
 </template>

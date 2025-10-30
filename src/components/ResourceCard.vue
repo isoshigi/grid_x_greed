@@ -15,12 +15,12 @@ const totalConsumptionPerSec = computed(() => totalConsumptions.value[props.reso
 </script>
 
 <template>
-    <div v-if="resource">
-        <h2>{{ resource.type.name }}</h2>
-        <p>数量: {{ resource.amount.toFixed(2) }}{{ resource.type.unit }}</p>
-        <p>生産量: {{ totalProductionPerSec.toFixed(2) }}{{ resource.type.unit }}/秒</p>
-        <p>消費量: {{ totalConsumptionPerSec.toFixed(2) }}{{ resource.type.unit }}/秒</p>
-    </div>
+  <div v-if="resource">
+    <h2>{{ resource.type.name }}</h2>
+    <p>数量: {{ resource.amount.toFixed(2) }}{{ resource.type.unit }}</p>
+    <p>生産量: {{ totalProductionPerSec.toFixed(2) }}{{ resource.type.unit }}/秒</p>
+    <p>消費量: {{ totalConsumptionPerSec.toFixed(2) }}{{ resource.type.unit }}/秒</p>
+  </div>
 </template>
 
 <style scoped></style>

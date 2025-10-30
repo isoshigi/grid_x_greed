@@ -5,6 +5,11 @@ export const useGameStore = defineStore('game', () => {
     const isGameOver = ref(false)
     const intervalNum = ref(0)
 
+    function initGameStore(newIsGameOver: boolean, newIntervalNum: number) {
+        isGameOver.value = newIsGameOver
+        intervalNum.value = newIntervalNum
+    }
+
     function gameStart(gameLogic: () => void) {
         isGameOver.value = false
         intervalNum.value = setInterval(() => {
@@ -20,6 +25,7 @@ export const useGameStore = defineStore('game', () => {
     return {
         isGameOver,
         intervalNum,
+        initGameStore,
         gameStart,
         gameOver
     }

@@ -5,12 +5,12 @@ import { ref, computed } from 'vue'
 export const useCompanyStore = defineStore('company', () => {
     const resources = ref<Record<string, Resource>>({})
     const facilities = ref<Record<string, Facility>>({})
-    let priceInflationRate: number
+    const priceInflationRate = ref(1)
 
     function initCompanyStore(newResources: Record<string, Resource>, newFacilities: Record<string, Facility>, newPriceInflationRate: number) {
         resources.value = structuredClone(newResources)
         facilities.value = structuredClone(newFacilities)
-        priceInflationRate = newPriceInflationRate
+        priceInflationRate.value = newPriceInflationRate
     }
 
     function addResource(resourceToAdd: Resource) {
@@ -32,7 +32,7 @@ export const useCompanyStore = defineStore('company', () => {
         priceResource.amount = -priceResource.amount
         addResource(priceResource)
         facility.amount += 1
-        facility.price.amount *= priceInflationRate
+        facility.price.amount *= priceInflationRate.value
         return
     }
 
@@ -69,6 +69,7 @@ export const useCompanyStore = defineStore('company', () => {
     return {
         resources,
         facilities,
+        priceInflationRate,
         initCompanyStore,
         addResource,
         buyFacility,
