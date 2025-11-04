@@ -11,14 +11,30 @@ const resourceIds = computed(() => Object.keys(resources.value))
 </script>
 
 <template>
-  <div>
+  <div class="list resource-list">
     <h2>資源一覧</h2>
-    <ResourceCard
-      v-for="resourceId in resourceIds"
-      :key="resourceId"
-      :resourceId="resourceId"
-    />
+    <div class="resource-cards">
+      <ResourceCard
+        v-for="resourceId in resourceIds"
+        :key="resourceId"
+        :resourceId="resourceId"
+      />
+    </div>
   </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+h2 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid #27ae60;
+}
+
+.resource-cards {
+  display: flex;
+  flex-direction: column;
+}
+</style>
