@@ -1,11 +1,27 @@
 <script setup lang="ts">
 import { saveData, loadData, deleteData } from '@/util/dataManager'
+import { useCompanyStore } from '@/stores/company'
+
+const company = useCompanyStore()
+
+function postX() {
+  const electricity = company.totalProductions['electricity']!
+  const text = encodeURIComponent(
+    `現在の総発電容量: ${electricity.amount}${electricity.type.unit}\n#Grid_x_Greed`
+  )
+  const url = encodeURIComponent(window.location.href)
+  const hashtags = encodeURIComponent('Grid_x_Greed')
+  const xIntentUrl =
+    `https://twitter.com/intent/tweet?text=${text}&url=${url}&hashtags=${hashtags}`
+  window.open(xIntentUrl, "_blank", "width=600,height=400")
+}
 </script>
 
 <template>
   <header>
     <h1>Grid x Greed</h1>
     <nav>
+      <button @click="postX">Xに投稿</button>
       <button @click="saveData">セーブ</button>
       <button @click="loadData">ロード</button>
       <button @click="deleteData">削除</button>
