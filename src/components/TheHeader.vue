@@ -27,8 +27,12 @@ function toggleMenu() {
   <header>
     <h1>Grid x Greed</h1>
     <button class="hamburger" @click="toggleMenu" aria-label="メニュー" :aria-expanded="isMenuOpen">
-      三
-    </button><!-- TODO: メニューアイコンをSVGに差し替える -->
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" :class="{ open: isMenuOpen }">
+        <path class="line line1" d="M3 6h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path class="line line2" d="M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path class="line line3" d="M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
     <nav :class="{ open: isMenuOpen }">
       <button @click="postX">Xに投稿</button>
       <button @click="saveData">セーブ</button>
@@ -149,5 +153,33 @@ button:active {
     background: rgba(0,0,0,0.2);
     z-index: 100;
   }
+}
+
+.line {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.line1 {
+  transform-origin: center;
+}
+
+.line2 {
+  transform-origin: center;
+}
+
+.line3 {
+  transform-origin: center;
+}
+
+.open .line1 {
+  transform: rotate(45deg) translate(0px, 6px);
+}
+
+.open .line2 {
+  opacity: 0;
+}
+
+.open .line3 {
+  transform: rotate(-45deg) translate(0px, -6px);
 }
 </style>
