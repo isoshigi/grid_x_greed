@@ -5,6 +5,10 @@ import { onMounted } from "vue"
 import TheHeader from "./components/TheHeader.vue"
 import ResourceList from "./components/ResourceList.vue"
 import FacilityList from "./components/FacilityList.vue"
+import GameOverPopUp from "./components/GameOverPopUp.vue"
+import { useGameStore } from "@/stores"
+
+const gameStore = useGameStore()
 
 onMounted(() => {
   loadAssets()
@@ -19,6 +23,7 @@ onMounted(() => {
     <div class="divider"></div>
     <FacilityList class="facility-list" />
   </div>
+  <GameOverPopUp v-if="gameStore.isGameOver" />
 </template>
 
 <style>

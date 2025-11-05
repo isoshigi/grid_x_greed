@@ -82,8 +82,7 @@ function loadInitialFacilities(resourceTypes: Record<string, ResourceType>): Rec
         const levelFactor = Math.max(data.level, 1)
         const price =
             facilityConfig.priceCoefficient *
-            Math.pow(levelFactor, facilityConfig.priceExponent) *
-            Math.pow(facilityConfig.priceInflationRate, levelFactor - 1)
+            Math.pow(levelFactor, facilityConfig.priceExponent)
 
         const productionAmount =
             facilityConfig.productionCoefficient *

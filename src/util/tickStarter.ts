@@ -9,6 +9,7 @@ export function startTick() {
 
 function tick() {
     const companyStore = useCompanyStore()
+    const gameStore = useGameStore()
     const { resources, totalProductions, totalConsumptions } = storeToRefs(companyStore)
 
     Object.values(resources.value).forEach((resource) => {
@@ -17,4 +18,11 @@ function tick() {
         const netChange = production - consumption
         companyStore.addResource({ type: resource.type, amount: netChange })
     })
+
+    const isDepleted = Object.values(resources.value).some(resource => resource.amount < 0)
+    if (isDepleted) {
+        gameStore.gameOver()
+    }
 }
+
+// TODO: tickStarterがtick処理を持つのは微妙なので、別ファイルに切り出す
