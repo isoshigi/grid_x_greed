@@ -9,7 +9,7 @@ const isMenuOpen = ref(false)
 function postX() {
   const electricity = company.totalProductions['electricity']!
   const text = encodeURIComponent(
-    `現在の総発電容量: ${electricity.amount}${electricity.type.unit}\n#Grid_x_Greed`
+    `現在の総発電容量: ${electricity.amount}${electricity.type.unit}/秒`
   )
   const url = encodeURIComponent(window.location.href)
   const hashtags = encodeURIComponent('Grid_x_Greed')
