@@ -53,4 +53,20 @@ button:hover {
 button:active {
   transform: translateY(0);
 }
+
+@media (prefers-color-scheme: dark) {
+  header {
+    background-color: #1a1a1a;
+    border-bottom: 3px solid #444;
+  }
+
+  button {
+    background-color: #2874a6;
+    border-color: #1f618d;
+  }
+
+  button:hover {
+    background-color: #1f618d;
+  }
+}
 </style>

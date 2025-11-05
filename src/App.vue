@@ -22,6 +22,31 @@ onMounted(() => {
 </template>
 
 <style>
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+  }
+
+  .game {
+    background-color: #1a1a1a;
+  }
+
+  .list {
+    background-color: #2d2d2d;
+  }
+
+  .divider {
+    background-color: #444;
+  }
+
+  .card {
+    background-color: #3a3a3a;
+    color: #e0e0e0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+}
+
 .header {
   position: sticky;
   top: 0;
@@ -47,7 +72,6 @@ onMounted(() => {
 
 .list {
   padding: 1.5rem;
-  background-color: #f8f9fa;
   overflow-y: auto;
   box-sizing: border-box;
 }

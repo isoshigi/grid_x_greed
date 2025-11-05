@@ -73,4 +73,32 @@ p {
   border-left: 3px solid #e74c3c;
   padding-left: 0.5rem;
 }
+
+@media (prefers-color-scheme: dark) {
+  .resource-card {
+    background-color: #2a4d35;
+    border-color: #2ecc71;
+  }
+
+  h2 {
+    color: #2ecc71;
+    border-bottom-color: #2ecc71;
+  }
+
+  .label {
+    color: #e0e0e0;
+  }
+
+  .value {
+    color: #b0b0b0;
+  }
+
+  .production {
+    background-color: rgba(46, 204, 113, 0.2);
+  }
+
+  .consumption {
+    background-color: rgba(231, 76, 60, 0.2);
+  }
+}
 </style>

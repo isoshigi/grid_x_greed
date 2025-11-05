@@ -114,4 +114,45 @@ p {
   padding: 0.2rem 0.5rem;
   border-radius: 4px;
 }
+
+@media (prefers-color-scheme: dark) {
+  .facility-card {
+    background-color: #2d4458;
+    border-color: #5dade2;
+  }
+
+  h3 {
+    color: #5dade2;
+    border-bottom-color: #5dade2;
+  }
+
+  .label {
+    color: #e0e0e0;
+  }
+
+  .value {
+    color: #b0b0b0;
+  }
+
+  .production {
+    background-color: rgba(46, 204, 113, 0.2);
+  }
+
+  .consumption {
+    background-color: rgba(231, 76, 60, 0.2);
+  }
+
+  .buy-button {
+    background-color: #2d4458;
+    border-color: #5dade2;
+  }
+
+  .buy-button:hover {
+    background-color: #5dade2;
+  }
+
+  .price {
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+}
 </style>

@@ -37,4 +37,11 @@ h2 {
   display: flex;
   flex-direction: column;
 }
+
+@media (prefers-color-scheme: dark) {
+  h2 {
+    color: #e0e0e0;
+    border-bottom-color: #2ecc71;
+  }
+}
 </style>
