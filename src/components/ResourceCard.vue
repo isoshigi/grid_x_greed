@@ -51,7 +51,7 @@ h2 {
 
 @media (prefers-color-scheme: dark) {
   .resource-card {
-    background-color: #2a4d35;
+    background-color: #1c2a1f; /* より暗い色に変更 */
     border-color: #2ecc71;
   }
 

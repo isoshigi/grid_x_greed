@@ -25,7 +25,6 @@ onMounted(() => {
 :root {
   --text-label-color: #2c3e50;
   --text-value-color: #34495e;
-  --list-background: #f8f9fa;
 }
 
 body {
@@ -62,7 +61,6 @@ body {
   padding: 1.5rem;
   overflow-y: auto;
   box-sizing: border-box;
-  background-color: var(--list-background);
   min-width: 0;
 }
 
@@ -172,7 +170,6 @@ body {
   :root {
     --text-label-color: #e0e0e0;
     --text-value-color: #b0b0b0;
-    --list-background: #2d2d2d;
   }
 
   body {
