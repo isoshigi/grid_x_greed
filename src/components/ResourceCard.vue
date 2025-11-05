@@ -26,51 +26,45 @@ const totalConsumptionPerSec = computed(() => totalConsumptions.value[props.reso
 </template>
 
 <style scoped>
+/* 資源カード固有のスタイル */
 .resource-card {
-  border: 2px solid #27ae60;
+  border-color: #27ae60;
   background-color: #ecf9f2;
 }
 
 h2 {
   font-size: 1.3rem;
-  font-weight: bold;
   color: #27ae60;
-  margin-bottom: 0.8rem;
-  border-bottom: 2px solid #27ae60;
-  padding-bottom: 0.3rem;
 }
 
 .resource-info {
-  display: flex;
-  flex-direction: column;
   gap: 0.5rem;
-}
-
-p {
-  display: flex;
-  justify-content: space-between;
-  padding: 0.3rem;
-}
-
-.label {
-  font-weight: bold;
-  color: #2c3e50;
-}
-
-.value {
-  color: #34495e;
-  font-family: monospace;
 }
 
 .production {
   background-color: rgba(46, 204, 113, 0.1);
-  border-left: 3px solid #2ecc71;
-  padding-left: 0.5rem;
 }
 
 .consumption {
   background-color: rgba(231, 76, 60, 0.1);
-  border-left: 3px solid #e74c3c;
-  padding-left: 0.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .resource-card {
+    background-color: #2a4d35;
+    border-color: #2ecc71;
+  }
+
+  h2 {
+    color: #2ecc71;
+  }
+
+  .production {
+    background-color: rgba(46, 204, 113, 0.2);
+  }
+
+  .consumption {
+    background-color: rgba(231, 76, 60, 0.2);
+  }
 }
 </style>

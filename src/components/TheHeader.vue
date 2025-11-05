@@ -38,9 +38,9 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
-  background-color: #2c3e50;
+  background-color: #1a1a1a;
   color: white;
-  border-bottom: 3px solid #34495e;
+  border-bottom: 3px solid #444;
   position: relative;
 }
 
@@ -56,10 +56,26 @@ h1 {
   align-items: center;
   width: 40px;
   height: 40px;
-  background: #3498db;
-  border: none;
+  background-color: #2d4458;
+  color: #5dade2;
+  border: 2px solid #5dade2;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: all 0.3s ease;
   cursor: pointer;
   z-index: 102;
+}
+
+.hamburger:hover {
+  background-color: #5dade2;
+  color: #2d4458;
+  border-color: #5dade2;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.hamburger:active {
+  transform: translateY(0);
 }
 
 nav {
@@ -67,20 +83,25 @@ nav {
   gap: 1rem;
   z-index: 101;
 }
+
 button {
   padding: 0.5rem 1rem;
-  background-color: #3498db;
-  color: white;
-  border: 2px solid #2980b9;
+  background-color: #2d4458;
+  color: #5dade2;
+  border: 2px solid #5dade2;
   border-radius: 4px;
   font-weight: bold;
   transition: all 0.3s ease;
 }
+
 button:hover {
-  background-color: #2980b9;
+  background-color: #5dade2;
+  color: #2d4458;
+  border-color: #5dade2;
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
+
 button:active {
   transform: translateY(0);
 }
@@ -89,12 +110,13 @@ button:active {
   .hamburger {
     display: flex;
   }
+
   nav {
     position: absolute;
     top: 100%;
     right: 0;
     flex-direction: column;
-    background: #2c3e50;
+    background: #1a1a1a;
     border-bottom-left-radius: 12px;
     border-bottom-right-radius: 12px;
     box-shadow: 0 8px 24px rgba(0,0,0,0.18);
@@ -107,11 +129,13 @@ button:active {
     transition: opacity 0.2s, transform 0.2s;
     z-index: 101;
   }
+
   nav.open {
     opacity: 1;
     transform: translateY(0);
     pointer-events: auto;
   }
+  
   .menu-overlay {
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
