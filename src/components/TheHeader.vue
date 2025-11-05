@@ -86,7 +86,7 @@ nav {
 
 button {
   padding: 0.5rem 1rem;
-  background-color: #2d4458;
+  background-color: #1a2230;
   color: #5dade2;
   border: 2px solid #5dade2;
   border-radius: 4px;
