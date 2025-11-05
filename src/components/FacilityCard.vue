@@ -83,9 +83,9 @@ p {
 .buy-button {
   width: 100%;
   padding: 0.8rem;
-  background-color: #f39c12;
-  color: white;
-  border: 2px solid #e67e22;
+  background-color: #ebf5fb;
+  color: #3498db;
+  border: 2px solid #3498db;
   border-radius: 6px;
   font-weight: bold;
   display: flex;
@@ -95,7 +95,9 @@ p {
 }
 
 .buy-button:hover {
-  background-color: #e67e22;
+  background-color: #d6eaf8;
+  border-color: #2980b9;
+  color: #2980b9;
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
@@ -145,10 +147,12 @@ p {
   .buy-button {
     background-color: #2d4458;
     border-color: #5dade2;
+    color: #5dade2;
   }
 
   .buy-button:hover {
     background-color: #5dade2;
+    color: #2d4458;
   }
 
   .price {
