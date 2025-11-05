@@ -45,9 +45,9 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
-  background-color: #2c3e50;
+  background-color: #1a1a1a;
   color: white;
-  border-bottom: 3px solid #34495e;
+  border-bottom: 3px solid #444;
   position: relative;
 }
 
@@ -63,7 +63,7 @@ h1 {
   align-items: center;
   width: 40px;
   height: 40px;
-  background: #3498db;
+  background: #2874a6;
   border: none;
   cursor: pointer;
   z-index: 102;
@@ -76,36 +76,20 @@ nav {
 }
 button {
   padding: 0.5rem 1rem;
-  background-color: #3498db;
+  background-color: #2874a6;
   color: white;
-  border: 2px solid #2980b9;
+  border: 2px solid #1f618d;
   border-radius: 4px;
   font-weight: bold;
   transition: all 0.3s ease;
 }
 button:hover {
-  background-color: #2980b9;
+  background-color: #1f618d;
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 button:active {
   transform: translateY(0);
-}
-
-@media (prefers-color-scheme: dark) {
-  header {
-    background-color: #1a1a1a;
-    border-bottom: 3px solid #444;
-  }
-
-  button {
-    background-color: #2874a6;
-    border-color: #1f618d;
-  }
-
-  button:hover {
-    background-color: #1f618d;
-  }
 }
 
 @media (max-width: 768px) {
@@ -117,7 +101,7 @@ button:active {
     top: 100%;
     right: 0;
     flex-direction: column;
-    background: #2c3e50;
+    background: #1a1a1a;
     border-bottom-left-radius: 12px;
     border-bottom-right-radius: 12px;
     box-shadow: 0 8px 24px rgba(0,0,0,0.18);
