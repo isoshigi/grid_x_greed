@@ -98,6 +98,7 @@ function loadInitialFacilities(resourceTypes: Record<string, ResourceType>): Rec
             id: data.id,
             name: data.name,
             unit: data.unit,
+            level: data.level,
             amount: 0,
             price: {
                 type: priceType,
