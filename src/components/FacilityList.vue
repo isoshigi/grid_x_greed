@@ -34,21 +34,14 @@ const facilityIds = computed(() => {
 </template>
 
 <style scoped>
-h2 {
-  font-size: 1.5rem;
-  font-weight: bold;
+/* 施設リスト固有のスタイル */
+.facility-list h2 {
   color: #2c3e50;
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 3px solid #3498db;
 }
 
-.list {
+.facility-list {
   flex: 1;
   min-width: 0;
-  padding: 1.5rem;
-  background-color: #f8f9fa;
-  overflow-y: auto;
 }
 
 .facility-cards {
@@ -58,13 +51,9 @@ h2 {
 }
 
 @media (prefers-color-scheme: dark) {
-  h2 {
+  .facility-list h2 {
     color: #e0e0e0;
     border-bottom-color: #5dade2;
-  }
-
-  .list {
-    background-color: #2d2d2d;
   }
 }
 </style>
