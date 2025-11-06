@@ -69,7 +69,7 @@ h3 {
 
 @media (prefers-color-scheme: dark) {
   .facility-card {
-    background-color: #2d4458;
+    background-color: #1a2230; /* より暗い色に変更 */
     border-color: #5dade2;
   }
 
@@ -86,7 +86,7 @@ h3 {
   }
 
   .buy-button {
-    background-color: #2d4458;
+    background-color: #1a2230; /* より暗い色に変更 */
     border-color: #5dade2;
     color: #5dade2;
   }
