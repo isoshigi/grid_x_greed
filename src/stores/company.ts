@@ -66,6 +66,18 @@ export const useCompanyStore = defineStore('company', () => {
         return totals
     })
 
+    const facilityIds = computed<string[]>(() => {
+        const all = facilities.value
+        const ownedLevels = Object.values(all)
+            .filter(f => (f.amount ?? 0) > 0)
+            .map(f => f.level ?? 0)
+
+        const maxOwnedLevel = ownedLevels.length ? Math.max(...ownedLevels) : 0
+        const allowedLevel = maxOwnedLevel + 1
+
+        return Object.keys(all).filter(id => (all[id]?.level ?? 0) <= allowedLevel)
+    })
+
     return {
         resources,
         facilities,
@@ -75,5 +87,6 @@ export const useCompanyStore = defineStore('company', () => {
         buyFacility,
         totalProductions,
         totalConsumptions,
+        facilityIds,
     }
 })
