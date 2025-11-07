@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { useCompanyStore } from '@/stores/company'
 import { computed, ref } from 'vue'
@@ -67,13 +66,15 @@ h3 {
   background-color: var(--facility-consumption-color);
 }
 
-.buy-button {
+.buy-button,
+.upgrade-button {
   background-color: var(--facility-button-background);
   color: var(--facility-button-color);
   border-color: var(--facility-button-border);
 }
 
-.buy-button:hover {
+.buy-button:hover,
+.upgrade-button:hover {
   background-color: var(--facility-button-hover-background);
   border-color: var(--facility-button-hover-border);
   color: var(--facility-button-hover-color);
