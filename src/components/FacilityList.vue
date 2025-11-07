@@ -36,7 +36,8 @@ const facilityIds = computed(() => {
 <style scoped>
 /* 施設リスト固有のスタイル */
 .facility-list h2 {
-  color: #2c3e50;
+  color: var(--text-label-color);
+  border-bottom: 3px solid var(--facility-title-color);
 }
 
 .facility-list {
@@ -48,12 +49,5 @@ const facilityIds = computed(() => {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1.5rem;
-}
-
-@media (prefers-color-scheme: dark) {
-  .facility-list h2 {
-    color: #e0e0e0;
-    border-bottom-color: #5dade2;
-  }
 }
 </style>

@@ -38,9 +38,9 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
-  background-color: #1a1a1a;
-  color: white;
-  border-bottom: 3px solid #444;
+  background-color: var(--header-background-color);
+  color: var(--header-text-color);
+  border-bottom: 3px solid var(--header-border-color);
   position: relative;
 }
 
@@ -56,9 +56,9 @@ h1 {
   align-items: center;
   width: 40px;
   height: 40px;
-  background-color: #2d4458;
-  color: #5dade2;
-  border: 2px solid #5dade2;
+  background-color: var(--hamburger-background-color);
+  color: var(--hamburger-color);
+  border: 2px solid var(--hamburger-border-color);
   border-radius: 4px;
   font-weight: bold;
   transition: all 0.3s ease;
@@ -67,9 +67,9 @@ h1 {
 }
 
 .hamburger:hover {
-  background-color: #5dade2;
-  color: #2d4458;
-  border-color: #5dade2;
+  background-color: var(--hamburger-hover-background);
+  color: var(--hamburger-hover-color);
+  border-color: var(--hamburger-hover-border);
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
@@ -86,18 +86,18 @@ nav {
 
 button {
   padding: 0.5rem 1rem;
-  background-color: #1a2230;
-  color: #5dade2;
-  border: 2px solid #5dade2;
+  background-color: var(--nav-button-background);
+  color: var(--nav-button-color);
+  border: 2px solid var(--nav-button-border);
   border-radius: 4px;
   font-weight: bold;
   transition: all 0.3s ease;
 }
 
 button:hover {
-  background-color: #5dade2;
-  color: #2d4458;
-  border-color: #5dade2;
+  background-color: var(--nav-button-hover-background);
+  color: var(--nav-button-hover-color);
+  border-color: var(--nav-button-hover-border);
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
@@ -116,7 +116,7 @@ button:active {
     top: 100%;
     right: 0;
     flex-direction: column;
-    background: #1a1a1a;
+    background: var(--header-background-color);
     border-bottom-left-radius: 12px;
     border-bottom-right-radius: 12px;
     box-shadow: 0 8px 24px rgba(0,0,0,0.18);
@@ -139,7 +139,7 @@ button:active {
   .menu-overlay {
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0,0,0,0.2);
+    background: var(--overlay-background);
     z-index: 100;
   }
 }
