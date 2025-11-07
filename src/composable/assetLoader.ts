@@ -2,7 +2,7 @@ import resourceTypeBasisData from "@/assets/data/resourceTypeBasis.json"
 import initialResourceBasisData from "@/assets/data/initialResourceBasis.json"
 import facilityBasisData from "@/assets/data/facilityBasis.json"
 import facilityConfigData from "@/assets/config/facilityConfig.json"
-import type { Facility, Resource, ResourceType } from "@/types"
+import type { Facility, Upgrade, Resource, ResourceType } from "@/types"
 import { useCompanyStore } from "@/stores/company"
 
 type ResourceTypeBase = {
@@ -17,6 +17,17 @@ type initialResourceBase = {
     amount: number
 }
 
+type UpgradeBase = {
+    id: string
+    name: string
+    Type: 'increaseProduction' | 'decreaseConsumption'
+    factor: number
+    price: {
+        type: string
+        amount: number
+    }
+}
+
 type FacilityBase = {
     id: string
     name: string
@@ -25,12 +36,13 @@ type FacilityBase = {
     price: string
     productionPerSec: string
     consumptionPerSec: string
+    upgrades: UpgradeBase[]
 }
 
 type FacilityConfig = {
-    prodPerConsRatio: number
-    prodPerConsDefrateRatio: number
-    priceInflationRate: number
+    productionPerConsumptionRatio: number
+    productionPerConsumptionDecayFactor: number
+    priceInflationFactor: number
     priceCoefficient: number
     priceExponent: number
     productionCoefficient: number
@@ -89,9 +101,20 @@ function loadInitialFacilities(resourceTypes: Record<string, ResourceType>): Rec
             Math.pow(levelFactor, facilityConfig.productionExponent)
 
         const prodToConsRatio =
-            facilityConfig.prodPerConsRatio *
-            Math.pow(facilityConfig.prodPerConsDefrateRatio, levelFactor - 1)
+            facilityConfig.productionPerConsumptionRatio *
+            Math.pow(facilityConfig.productionPerConsumptionDecayFactor, levelFactor - 1)
         const consumptionAmount = prodToConsRatio !== 0 ? productionAmount / prodToConsRatio : 0
+
+        const upgrades: Upgrade[] = data.upgrades.map((upgrade) => ({
+            id: upgrade.id,
+            name: upgrade.name,
+            Type: upgrade.Type,
+            factor: upgrade.factor,
+            price: {
+                type: resourceTypes[upgrade.price.type]!,
+                amount: upgrade.price.amount,
+            },
+        }))
 
         facilities[key] = {
             id: data.id,
@@ -111,6 +134,7 @@ function loadInitialFacilities(resourceTypes: Record<string, ResourceType>): Rec
                 type: consumptionType,
                 amount: consumptionAmount * consumptionType.rate,
             },
+            upgrades,
         }
     })
 
@@ -122,5 +146,5 @@ export function loadAssets() {
     const initialResources = loadInitialResources(resourceTypes)
     const initialFacilities = loadInitialFacilities(resourceTypes)
     const companyStore = useCompanyStore()
-    companyStore.initCompanyStore(initialResources, initialFacilities, facilityConfig.priceInflationRate)
+    companyStore.initCompanyStore(initialResources, initialFacilities, facilityConfig.priceInflationFactor)
 }

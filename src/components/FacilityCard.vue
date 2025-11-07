@@ -1,7 +1,9 @@
+
 <script setup lang="ts">
 import { useCompanyStore } from '@/stores/company'
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
+import UpgradePopup from './UpgradePopup.vue'
 
 const props = defineProps<{ facilityId: string }>()
 
@@ -9,6 +11,14 @@ const companyStore = useCompanyStore()
 const { facilities } = storeToRefs(companyStore)
 
 const facility = computed(() => facilities.value[props.facilityId] ?? null)
+
+const showUpgradePopUp = ref(false)
+function openUpgradePopUp() {
+  showUpgradePopUp.value = true
+}
+function closeUpgradePopUp() {
+  showUpgradePopUp.value = false
+}
 </script>
 
 <template>
@@ -19,10 +29,16 @@ const facility = computed(() => facilities.value[props.facilityId] ?? null)
       <p class="production"><span class="label">生産:</span> <span class="value">{{ facility.productionPerSec.amount.toFixed(2) }}{{ facility.productionPerSec.type.unit }}/秒</span></p>
       <p class="consumption"><span class="label">消費:</span> <span class="value">{{ facility.consumptionPerSec.amount.toFixed(2) }}{{ facility.consumptionPerSec.type.unit }}/秒</span></p>
     </div>
-    <button @click="companyStore.buyFacility(props.facilityId)" class="buy-button">
-      <span class="button-text">購入</span>
-      <span class="price">{{ facility.price.amount.toFixed(2) }}{{ facility.price.type.unit }}</span>
-    </button>
+    <div style="display: flex; gap: 0.5rem;">
+      <button @click="companyStore.buyFacility(props.facilityId)" class="buy-button">
+        <span class="button-text">購入</span>
+        <span class="price">{{ facility.price.amount.toFixed(2) }}{{ facility.price.type.unit }}</span>
+      </button>
+      <button @click="openUpgradePopUp" class="upgrade-button">
+        <span class="button-text">Upgrade</span>
+      </button>
+    </div>
+    <UpgradePopup :facilityId="props.facilityId" :show="showUpgradePopUp" @close="closeUpgradePopUp" />
   </div>
 </template>
 

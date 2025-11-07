@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { loadAssets } from '@/util/assetLoader'
-import { startTick } from '@/util/tickStarter'
+import { loadAssets } from '@/composable/assetLoader'
+import { startTick } from '@/composable/tickStarter'
 
 function restart() {
   loadAssets()

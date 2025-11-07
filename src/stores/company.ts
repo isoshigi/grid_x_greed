@@ -36,6 +36,30 @@ export const useCompanyStore = defineStore('company', () => {
         return
     }
 
+    function upgradeFacility(facilityId: string, upgradeId: string) {
+        const facility = facilities.value[facilityId]
+        if (!facility) {
+            console.warn(`Facility with id ${facilityId} not found`)
+            return
+        }
+        const upgrade = facility.upgrades.find(u => u.id === upgradeId)
+        if (!upgrade) {
+            console.warn(`Upgrade with id ${upgradeId} not found for facility ${facilityId}`)
+            return
+        }
+        switch (upgrade.Type) {
+            case 'increaseProduction':
+                facility.productionPerSec.amount *= upgrade.factor
+                break
+            case 'decreaseConsumption':
+                facility.consumptionPerSec.amount *= upgrade.factor
+                break
+            default:
+                console.warn(`Unknown upgrade type ${upgrade.Type} for upgrade ${upgradeId}`)
+        }
+        upgrade.price.amount *= priceInflationRate.value
+    }
+
     const totalProductions = computed<Record<string, Resource>>(() => {
         const totals: Record<string, Resource> = {}
         Object.values(facilities.value).forEach((f) => {
@@ -66,6 +90,18 @@ export const useCompanyStore = defineStore('company', () => {
         return totals
     })
 
+    const facilityIds = computed<string[]>(() => {
+        const all = facilities.value
+        const ownedLevels = Object.values(all)
+            .filter(f => (f.amount ?? 0) > 0)
+            .map(f => f.level ?? 0)
+
+        const maxOwnedLevel = ownedLevels.length ? Math.max(...ownedLevels) : 0
+        const allowedLevel = maxOwnedLevel + 1
+
+        return Object.keys(all).filter(id => (all[id]?.level ?? 0) <= allowedLevel)
+    })
+
     return {
         resources,
         facilities,
@@ -73,7 +109,9 @@ export const useCompanyStore = defineStore('company', () => {
         initCompanyStore,
         addResource,
         buyFacility,
+        upgradeFacility,
         totalProductions,
         totalConsumptions,
+        facilityIds,
     }
 })

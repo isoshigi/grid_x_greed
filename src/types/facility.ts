@@ -9,4 +9,13 @@ export type Facility = {
     price: Resource
     productionPerSec: Resource
     consumptionPerSec: Resource
+    upgrades: Upgrade[]
+}
+
+export type Upgrade = {
+    id: string
+    name: string
+    Type: 'increaseProduction' | 'decreaseConsumption'
+    factor: number
+    price: Resource
 }
