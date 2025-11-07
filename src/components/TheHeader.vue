@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { saveData, loadData, deleteData } from '@/util/dataManager'
+import { saveData, loadData, deleteData } from '@/composable/dataManager'
 import { useCompanyStore } from '@/stores/company'
-import { postX } from '@/util/postX' // 追加
+import { postX } from '@/composable/postX'
 
 const company = useCompanyStore()
 const isMenuOpen = ref(false)
