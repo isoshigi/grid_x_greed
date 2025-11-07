@@ -28,9 +28,9 @@ type FacilityBase = {
 }
 
 type FacilityConfig = {
-    prodPerConsRatio: number
-    prodPerConsDefrateRatio: number
-    priceInflationRate: number
+    productionPerConsumptionRatio: number
+    productionPerConsumptionDecayFactor: number
+    priceInflationFactor: number
     priceCoefficient: number
     priceExponent: number
     productionCoefficient: number
@@ -89,8 +89,8 @@ function loadInitialFacilities(resourceTypes: Record<string, ResourceType>): Rec
             Math.pow(levelFactor, facilityConfig.productionExponent)
 
         const prodToConsRatio =
-            facilityConfig.prodPerConsRatio *
-            Math.pow(facilityConfig.prodPerConsDefrateRatio, levelFactor - 1)
+            facilityConfig.productionPerConsumptionRatio *
+            Math.pow(facilityConfig.productionPerConsumptionDecayFactor, levelFactor - 1)
         const consumptionAmount = prodToConsRatio !== 0 ? productionAmount / prodToConsRatio : 0
 
         facilities[key] = {
@@ -122,5 +122,5 @@ export function loadAssets() {
     const initialResources = loadInitialResources(resourceTypes)
     const initialFacilities = loadInitialFacilities(resourceTypes)
     const companyStore = useCompanyStore()
-    companyStore.initCompanyStore(initialResources, initialFacilities, facilityConfig.priceInflationRate)
+    companyStore.initCompanyStore(initialResources, initialFacilities, facilityConfig.priceInflationFactor)
 }
