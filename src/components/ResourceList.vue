@@ -26,18 +26,12 @@ const resourceIds = computed(() => Object.keys(resources.value))
 <style scoped>
 /* 資源リスト固有のスタイル */
 .resource-list h2 {
-  color: #2c3e50;
+  color: var(--text-label-color);
+  border-bottom: 3px solid var(--resource-title-color);
 }
 
 .resource-cards {
   display: flex;
   flex-direction: column;
-}
-
-@media (prefers-color-scheme: dark) {
-  .resource-list h2 {
-    color: #e0e0e0;
-    border-bottom-color: #2ecc71;
-  }
 }
 </style>

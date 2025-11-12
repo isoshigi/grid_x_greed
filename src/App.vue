@@ -36,6 +36,56 @@ onMounted(() => {
 :root {
   --text-label-color: #2c3e50;
   --text-value-color: #34495e;
+  
+  /* Facility colors */
+  --facility-border-color: #3498db;
+  --facility-background-color: #ebf5fb;
+  --facility-title-color: #3498db;
+  --facility-production-color: rgba(46, 204, 113, 0.15);
+  --facility-consumption-color: rgba(231, 76, 60, 0.15);
+  --facility-button-background: #ebf5fb;
+  --facility-button-color: #3498db;
+  --facility-button-border: #3498db;
+  --facility-button-hover-background: #d6eaf8;
+  --facility-button-hover-color: #2980b9;
+  --facility-button-hover-border: #2980b9;
+  --facility-price-background: rgba(0, 0, 0, 0.1);
+  
+  /* Resource colors */
+  --resource-border-color: #27ae60;
+  --resource-background-color: #ecf9f2;
+  --resource-title-color: #27ae60;
+  --resource-production-color: rgba(46, 204, 113, 0.1);
+  --resource-consumption-color: rgba(231, 76, 60, 0.1);
+  
+  /* Game over colors */
+  --gameover-border-color: #e74c3c;
+  --gameover-background-color: #fdecea;
+  --gameover-text-color: #c0392b;
+  --gameover-title-color: #e74c3c;
+  --gameover-button-background: #fdecea;
+  --gameover-button-color: #e74c3c;
+  --gameover-button-border: #e74c3c;
+  --gameover-button-hover-background: #f8d7da;
+  --gameover-button-hover-color: #c0392b;
+  --gameover-button-hover-border: #c0392b;
+  
+  /* Header colors */
+  --header-background-color: #1a1a1a;
+  --header-border-color: #444;
+  --header-text-color: white;
+  --hamburger-background-color: #2d4458;
+  --hamburger-color: #5dade2;
+  --hamburger-border-color: #5dade2;
+  --hamburger-hover-background: #5dade2;
+  --hamburger-hover-color: #2d4458;
+  --nav-button-background: #1a2230;
+  --nav-button-color: #5dade2;
+  --nav-button-border: #5dade2;
+  --nav-button-hover-background: #5dade2;
+  --nav-button-hover-color: #2d4458;
+  --nav-button-hover-border: #5dade2;
+  --overlay-background: rgba(0,0,0,0.2);
 }
 
 body {
@@ -215,6 +265,39 @@ body {
   :root {
     --text-label-color: #e0e0e0;
     --text-value-color: #b0b0b0;
+    
+    /* Facility dark mode colors */
+    --facility-background-color: #1a2230;
+    --facility-border-color: #5dade2;
+    --facility-title-color: #5dade2;
+    --facility-production-color: rgba(46, 204, 113, 0.2);
+    --facility-consumption-color: rgba(231, 76, 60, 0.2);
+    --facility-button-background: #1a2230;
+    --facility-button-color: #5dade2;
+    --facility-button-border: #5dade2;
+    --facility-button-hover-background: #5dade2;
+    --facility-button-hover-color: #2d4458;
+    --facility-button-hover-border: #5dade2;
+    --facility-price-background: rgba(0, 0, 0, 0.3);
+    
+    /* Resource dark mode colors */
+    --resource-background-color: #1c2a1f;
+    --resource-border-color: #2ecc71;
+    --resource-title-color: #2ecc71;
+    --resource-production-color: rgba(46, 204, 113, 0.2);
+    --resource-consumption-color: rgba(231, 76, 60, 0.2);
+    
+    /* Game over dark mode colors */
+    --gameover-background-color: #2a181b;
+    --gameover-border-color: #e74c3c;
+    --gameover-text-color: #e74c3c;
+    --gameover-title-color: #e74c3c;
+    --gameover-button-background: #2a181b;
+    --gameover-button-color: #e74c3c;
+    --gameover-button-border: #e74c3c;
+    --gameover-button-hover-background: #e74c3c;
+    --gameover-button-hover-color: #2a181b;
+    --gameover-button-hover-border: #e74c3c;
   }
 
   body {
