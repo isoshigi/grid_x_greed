@@ -6,6 +6,7 @@ import TheHeader from "./components/TheHeader.vue"
 import ResourceList from "./components/ResourceList.vue"
 import FacilityList from "./components/FacilityList.vue"
 import GameOverPopUp from "./components/GameOverPopUp.vue"
+import BillRainBackground from "./components/BillRainBackground.vue"
 import { useGameStore } from "@/stores"
 
 const gameStore = useGameStore()
@@ -17,13 +18,18 @@ onMounted(() => {
 </script>
 
 <template>
-  <TheHeader class="header" />
-  <div class="game">
-    <ResourceList class="resource-list" />
-    <div class="divider"></div>
-    <FacilityList class="facility-list" />
+  <div class="app-root">
+    <TheHeader class="header" />
+    <div class="game">
+      <div class="resource-list-area">
+        <BillRainBackground class="bill-rain-bg" />
+        <ResourceList class="resource-list" />
+      </div>
+      <div class="divider"></div>
+      <FacilityList class="facility-list" />
+    </div>
+    <GameOverPopUp v-if="gameStore.isGameOver" />
   </div>
-  <GameOverPopUp v-if="gameStore.isGameOver" />
 </template>
 
 <style>
@@ -33,32 +39,65 @@ onMounted(() => {
 }
 
 body {
-  background-color: #fff;
   color: #2c3e50;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.app-root {
+  position: relative;
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.bill-rain-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
 }
 
 .header {
-  position: sticky;
-  top: 0;
+  flex: 0 0 auto;
   z-index: 100;
 }
 
 .game {
+  position: relative;
+  z-index: 1;
   display: flex;
-  min-height: calc(100vh - 80px);
-  max-height: calc(100vh - 80px);
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
 }
 
-.resource-list {
+.resource-list-area {
+  position: relative;
   flex: 0 0 30%;
   min-width: 0;
   max-width: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.resource-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 100%;
+  min-width: 0;
 }
 
 .facility-list {
-  flex: 0 0 70%;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 100%;
   min-width: 0;
-  max-width: none;
 }
 
 /* 共通リストスタイル */
@@ -67,6 +106,7 @@ body {
   overflow-y: auto;
   box-sizing: border-box;
   min-width: 0;
+  height: 100%;
 }
 
 .list h2 {
@@ -180,10 +220,6 @@ body {
   body {
     background-color: #1a1a1a;
     color: #e0e0e0;
-  }
-
-  .game {
-    background-color: #1a1a1a;
   }
 
   .divider {
