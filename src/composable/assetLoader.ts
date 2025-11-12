@@ -45,6 +45,7 @@ type FacilityConfig = {
     priceInflationFactor: number
     priceCoefficient: number
     priceExponent: number
+    upgradePerFacilityPriceRatio: number
     productionCoefficient: number
     productionExponent: number
 }
@@ -105,16 +106,43 @@ function loadInitialFacilities(resourceTypes: Record<string, ResourceType>): Rec
             Math.pow(facilityConfig.productionPerConsumptionDecayFactor, levelFactor - 1)
         const consumptionAmount = prodToConsRatio !== 0 ? productionAmount / prodToConsRatio : 0
 
-        const upgrades: Upgrade[] = data.upgrades.map((upgrade) => ({
-            id: upgrade.id,
-            name: upgrade.name,
-            Type: upgrade.Type,
-            factor: upgrade.factor,
-            price: {
-                type: resourceTypes[upgrade.price.type]!,
-                amount: upgrade.price.amount,
-            },
-        }))
+        const upgrades: Upgrade[] = data.upgrades.map((upgrade) => {
+            const upgradePriceType = resourceTypes[upgrade.price.type]
+            if (!upgradePriceType) {
+                console.warn(`Missing resource type definition for upgrade price ${upgrade.price.type} in upgrade ${upgrade.id} of facility ${data.id}`)
+                return {
+                    id: upgrade.id,
+                    name: upgrade.name,
+                    Type: upgrade.Type,
+                    factor: upgrade.factor,
+                    price: {
+                        type: priceType,
+                        amount: 0,
+                    },
+                }
+            }
+
+            const levelFactorForUpgrade = Math.max(data.level, 1)
+
+            const facilityBasePrice =
+                facilityConfig.priceCoefficient *
+                Math.pow(levelFactorForUpgrade, facilityConfig.priceExponent)
+
+            const baseUpgradeCost =
+                (facilityBasePrice * facilityConfig.upgradePerFacilityPriceRatio) *
+                upgrade.factor
+
+            return {
+                id: upgrade.id,
+                name: upgrade.name,
+                Type: upgrade.Type,
+                factor: upgrade.factor,
+                price: {
+                    type: upgradePriceType,
+                    amount: baseUpgradeCost * upgradePriceType.rate,
+                },
+            }
+        })
 
         facilities[key] = {
             id: data.id,
