@@ -25,7 +25,7 @@ function restart() {
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(0,0,0,0.5);
+  background: var(--overlay-background);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -37,9 +37,9 @@ function restart() {
   padding: 2rem 3rem;
   box-shadow: 0 4px 16px rgba(0,0,0,0.2);
   text-align: center;
-  border: 2px solid #e74c3c;
-  background-color: #fdecea;
-  color: #c0392b;
+  border: 2px solid var(--gameover-border-color);
+  background-color: var(--gameover-background-color);
+  color: var(--gameover-text-color);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -49,54 +49,32 @@ function restart() {
   font-size: 1.5rem;
   font-weight: bold;
   margin-bottom: 1.5rem;
-  border-bottom: 3px solid #e74c3c;
+  border-bottom: 3px solid var(--gameover-title-color);
   padding-bottom: 0.5rem;
-  color: #e74c3c;
+  color: var(--gameover-title-color);
 }
 
 .game-over-card button {
   width: 100%;
   padding: 0.8rem;
-  border: 2px solid #e74c3c;
+  border: 2px solid var(--gameover-button-border);
   border-radius: 6px;
   font-weight: bold;
-  background-color: #fdecea;
-  color: #e74c3c;
+  background-color: var(--gameover-button-background);
+  color: var(--gameover-button-color);
   transition: all 0.3s ease;
   margin-top: 1rem;
 }
 
 .game-over-card button:hover {
-  background-color: #f8d7da;
-  color: #c0392b;
-  border-color: #c0392b;
+  background-color: var(--gameover-button-hover-background);
+  color: var(--gameover-button-hover-color);
+  border-color: var(--gameover-button-hover-border);
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .game-over-card button:active {
   transform: translateY(0);
-}
-
-@media (prefers-color-scheme: dark) {
-  .game-over-card {
-    background-color: #2a181b;
-    border-color: #e74c3c;
-    color: #e74c3c;
-  }
-  .game-over-card h2 {
-    color: #e74c3c;
-    border-bottom-color: #e74c3c;
-  }
-  .game-over-card button {
-    background-color: #2a181b;
-    color: #e74c3c;
-    border-color: #e74c3c;
-  }
-  .game-over-card button:hover {
-    background-color: #e74c3c;
-    color: #2a181b;
-    border-color: #e74c3c;
-  }
 }
 </style>

@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { useCompanyStore } from '@/stores/company'
 import { computed, ref } from 'vue'
@@ -45,13 +44,13 @@ function closeUpgradePopUp() {
 <style scoped>
 /* 施設カード固有のスタイル */
 .facility-card {
-  border-color: #3498db;
-  background-color: #ebf5fb;
+  border-color: var(--facility-border-color);
+  background-color: var(--facility-background-color);
 }
 
 h3 {
   font-size: 1.2rem;
-  color: #3498db;
+  color: var(--facility-title-color);
 }
 
 .facility-info {
@@ -60,60 +59,28 @@ h3 {
 }
 
 .production {
-  background-color: rgba(46, 204, 113, 0.15);
+  background-color: var(--facility-production-color);
 }
 
 .consumption {
-  background-color: rgba(231, 76, 60, 0.15);
+  background-color: var(--facility-consumption-color);
 }
 
-.buy-button {
-  background-color: #ebf5fb;
-  color: #3498db;
-  border-color: #3498db;
+.buy-button,
+.upgrade-button {
+  background-color: var(--facility-button-background);
+  color: var(--facility-button-color);
+  border-color: var(--facility-button-border);
 }
 
-.buy-button:hover {
-  background-color: #d6eaf8;
-  border-color: #2980b9;
-  color: #2980b9;
+.buy-button:hover,
+.upgrade-button:hover {
+  background-color: var(--facility-button-hover-background);
+  border-color: var(--facility-button-hover-border);
+  color: var(--facility-button-hover-color);
 }
 
 .price {
-  background-color: rgba(0, 0, 0, 0.1);
-}
-
-@media (prefers-color-scheme: dark) {
-  .facility-card {
-    background-color: #1a2230; /* より暗い色に変更 */
-    border-color: #5dade2;
-  }
-
-  h3 {
-    color: #5dade2;
-  }
-
-  .production {
-    background-color: rgba(46, 204, 113, 0.2);
-  }
-
-  .consumption {
-    background-color: rgba(231, 76, 60, 0.2);
-  }
-
-  .buy-button {
-    background-color: #1a2230; /* より暗い色に変更 */
-    border-color: #5dade2;
-    color: #5dade2;
-  }
-
-  .buy-button:hover {
-    background-color: #5dade2;
-    color: #2d4458;
-  }
-
-  .price {
-    background-color: rgba(0, 0, 0, 0.3);
-  }
+  background-color: var(--facility-price-background);
 }
 </style>
