@@ -7,6 +7,7 @@ import ResourceList from "./components/ResourceList.vue"
 import FacilityList from "./components/FacilityList.vue"
 import GameOverPopUp from "./components/GameOverPopUp.vue"
 import BillRainBackground from "./components/BillRainBackground.vue"
+import FloodLightBackground from "./components/FloodLightBackground.vue"
 import { useGameStore } from "@/stores"
 
 const gameStore = useGameStore()
@@ -22,6 +23,7 @@ onMounted(() => {
     <TheHeader class="header" />
     <div class="game">
       <div class="resource-list-area">
+        <FloodLightBackground class="flood-light-bg" />
         <BillRainBackground class="bill-rain-bg" />
         <ResourceList class="resource-list" />
       </div>
@@ -104,6 +106,15 @@ body {
   flex-direction: column;
 }
 
+.flood-light-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+
 .bill-rain-bg {
   position: absolute;
   inset: 0;
@@ -137,10 +148,12 @@ body {
 }
 
 .resource-list {
-  flex: 1 1 auto;
-  min-height: 0;
-  max-height: 100%;
-  min-width: 0;
+flex: 1 1 auto;
+min-height: 0;
+max-height: 100%;
+min-width: 0;
+position: relative;
+z-index: 1;
 }
 
 .facility-list {
