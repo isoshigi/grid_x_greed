@@ -30,7 +30,7 @@ const rainIntensity = computed(() => {
 
 const billCount = computed(() => {
   const min = 0
-  const max = 120
+  const max = 240
   if ((totalProductions.value[CURRENCY_ID]?.amount ?? 0) === 0) return 0
   return Math.round(min + (max - min) * rainIntensity.value)
 })
