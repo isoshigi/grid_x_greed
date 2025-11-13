@@ -33,7 +33,9 @@ function toggleMenu() {
 </template>
 
 <style scoped>
+/* Header Container */
 header {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -41,14 +43,15 @@ header {
   background-color: var(--header-background-color);
   color: var(--header-text-color);
   border-bottom: 3px solid var(--header-border-color);
-  position: relative;
 }
 
+/* Site Title */
 h1 {
   font-size: 2rem;
   font-weight: bold;
 }
 
+/* Hamburger Menu Button */
 .hamburger {
   display: none;
   flex-direction: column;
@@ -78,12 +81,14 @@ h1 {
   transform: translateY(0);
 }
 
+/* Navigation Container */
 nav {
   display: flex;
   gap: 1rem;
   z-index: 101;
 }
 
+/* Navigation Buttons */
 button {
   padding: 0.5rem 1rem;
   background-color: var(--nav-button-background);
@@ -92,6 +97,7 @@ button {
   border-radius: 4px;
   font-weight: bold;
   transition: all 0.3s ease;
+  cursor: pointer;
 }
 
 button:hover {
@@ -106,57 +112,9 @@ button:active {
   transform: translateY(0);
 }
 
-@media (max-width: 768px) {
-  .hamburger {
-    display: flex;
-  }
-
-  nav {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    flex-direction: column;
-    background: var(--header-background-color);
-    border-bottom-left-radius: 12px;
-    border-bottom-right-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
-    width: 180px;
-    padding: 1rem 0.5rem;
-    gap: 0.5rem;
-    transform: translateY(-20px);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s, transform 0.2s;
-    z-index: 101;
-  }
-
-  nav.open {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-  }
-  
-  .menu-overlay {
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: var(--overlay-background);
-    z-index: 100;
-  }
-}
-
+/* Hamburger Icon Animation */
 .line {
   transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.line1 {
-  transform-origin: center;
-}
-
-.line2 {
-  transform-origin: center;
-}
-
-.line3 {
   transform-origin: center;
 }
 
@@ -170,5 +128,50 @@ button:active {
 
 .open .line3 {
   transform: rotate(-45deg) translate(0px, -6px);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  /* Show hamburger menu */
+  .hamburger {
+    display: flex;
+  }
+
+  /* Mobile navigation dropdown */
+  nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    flex-direction: column;
+    width: 180px;
+    padding: 1rem 0.5rem;
+    gap: 0.5rem;
+    background: var(--header-background-color);
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    transform: translateY(-20px);
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 101;
+  }
+
+  nav.open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  
+  /* Overlay background when menu is open */
+  .menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--overlay-background);
+    z-index: 100;
+  }
 }
 </style>

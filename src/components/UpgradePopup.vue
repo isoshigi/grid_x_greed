@@ -47,87 +47,92 @@ function handleUpgrade(upgradeId: string) {
 </template>
 
 <style scoped>
+/* Overlay */
 .upgrade-popup-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: var(--overlay-background, rgba(0,0,0,0.2));
   display: flex;
   align-items: center;
   justify-content: center;
+  background: var(--overlay-background, rgba(0, 0, 0, 0.2));
   z-index: 9999;
 }
 
+/* Popup Container */
 .upgrade-popup {
-  /* FacilityCardと同じスタイル */
-  min-width: 340px;
-  max-width: 420px;
-  border-radius: 8px;
-  padding: 1.5rem 1.2rem;
-  border: 2px solid var(--facility-border-color);
-  background-color: var(--facility-background-color);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
   display: flex;
   flex-direction: column;
   align-items: stretch;
+  min-width: 340px;
+  max-width: 420px;
+  padding: 1.5rem 1.2rem;
+  border: 2px solid var(--facility-border-color);
+  border-radius: 8px;
+  background-color: var(--facility-background-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
 }
 
+/* Title */
 .upgrade-title {
-  color: var(--facility-title-color);
   font-size: 1.2rem;
-  margin-bottom: 1.2rem;
-  text-align: center;
   font-weight: bold;
-  border-bottom: 2px solid currentColor;
+  margin-bottom: 1.2rem;
   padding-bottom: 0.3rem;
+  border-bottom: 2px solid currentColor;
+  color: var(--facility-title-color);
+  text-align: center;
 }
 
+/* Upgrade List */
 .upgrade-list {
-  padding: 0;
-  margin: 0 0 1.2rem 0;
-  list-style: none;
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
+  padding: 0;
+  margin: 0 0 1.2rem 0;
+  list-style: none;
 }
 
+/* Upgrade Item */
 .upgrade-item {
-  /* FacilityCardと同じ枠線・背景・シャドウ */
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1.2rem;
-  padding: 0.7rem 0.7rem;
-  border-radius: 8px;
+  padding: 0.7rem;
   border: 2px solid var(--facility-border-color);
+  border-radius: 8px;
   background-color: var(--facility-background-color);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
   font-size: 1rem;
 }
 
+/* Upgrade Info Section */
 .upgrade-info {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  min-width: 0;
   flex: 1;
+  min-width: 0;
 }
 
 .upgrade-name {
-  font-weight: bold;
   font-size: 1.05rem;
+  font-weight: bold;
   margin-bottom: 0.1rem;
 }
 
 .upgrade-type,
 .upgrade-factor {
-  color: #888;
   font-size: 0.95rem;
+  color: #888888;
   margin-left: 0;
 }
 
+/* Upgrade Action Section */
 .upgrade-action {
   display: flex;
   flex-direction: column;
@@ -137,70 +142,71 @@ function handleUpgrade(upgradeId: string) {
 }
 
 .upgrade-price {
-  background-color: var(--facility-price-background);
-  padding: 0.2rem 0.7rem;
-  border-radius: 4px;
-  font-size: 0.98rem;
   min-width: 90px;
-  text-align: right;
+  padding: 0.2rem 0.7rem;
   margin-bottom: 0.2rem;
+  border-radius: 4px;
+  background-color: var(--facility-price-background);
+  font-size: 0.98rem;
+  text-align: right;
 }
 
+/* Buttons */
 .buy-button {
-  background-color: var(--facility-button-background);
-  color: var(--facility-button-color);
-  border: 2px solid var(--facility-button-border);
-  border-radius: 6px;
-  font-weight: bold;
-  transition: all 0.3s ease;
-  cursor: pointer;
-  min-width: 80px;
-  max-width: 120px;
-  padding: 0.3rem 0.7rem;
   display: flex;
   justify-content: center;
   align-items: center;
+  min-width: 80px;
+  max-width: 120px;
+  padding: 0.3rem 0.7rem;
+  border: 2px solid var(--facility-button-border);
+  border-radius: 6px;
+  background-color: var(--facility-button-background);
+  color: var(--facility-button-color);
   font-size: 0.98rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  cursor: pointer;
 }
 
 .buy-button:hover {
   background-color: var(--facility-button-hover-background);
-  border-color: var(--facility-button-hover-border);
   color: var(--facility-button-hover-color);
+  border-color: var(--facility-button-hover-border);
 }
 
 .close-button {
-  margin-left: 0;
-  margin-top: 1.2rem;
   width: 100%;
   max-width: 160px;
+  margin-top: 1.2rem;
+  margin-left: 0;
   align-self: center;
   font-size: 1rem;
 }
 
+/* Price Display */
 .price {
   background-color: var(--facility-price-background);
 }
 
-/* レスポンシブ対応 */
+/* Responsive Design - Mobile */
 @media (max-width: 600px) {
   .upgrade-popup {
     min-width: 90vw;
     max-width: 98vw;
     padding: 1rem 0.5rem;
   }
+  
   .upgrade-title {
     font-size: 1rem;
   }
+  
   .upgrade-item {
-    font-size: 0.95rem;
     padding: 0.4rem 0.2rem;
     gap: 0.7rem;
-    border-radius: 8px;
-    border: 2px solid var(--facility-border-color);
-    background-color: var(--facility-background-color);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    font-size: 0.95rem;
   }
+  
   .close-button {
     max-width: 100vw;
     font-size: 0.95rem;

@@ -42,22 +42,25 @@ function closeUpgradePopUp() {
 </template>
 
 <style scoped>
-/* 施設カード固有のスタイル */
+/* Facility Card Theme */
 .facility-card {
   border-color: var(--facility-border-color);
   background-color: var(--facility-background-color);
 }
 
+/* Title */
 h3 {
   font-size: 1.2rem;
   color: var(--facility-title-color);
 }
 
+/* Info Section */
 .facility-info {
   gap: 0.4rem;
   margin-bottom: 1rem;
 }
 
+/* Production/Consumption Background */
 .production {
   background-color: var(--facility-production-color);
 }
@@ -66,6 +69,7 @@ h3 {
   background-color: var(--facility-consumption-color);
 }
 
+/* Buttons */
 .buy-button,
 .upgrade-button {
   background-color: var(--facility-button-background);
@@ -76,10 +80,11 @@ h3 {
 .buy-button:hover,
 .upgrade-button:hover {
   background-color: var(--facility-button-hover-background);
-  border-color: var(--facility-button-hover-border);
   color: var(--facility-button-hover-color);
+  border-color: var(--facility-button-hover-border);
 }
 
+/* Price Display */
 .price {
   background-color: var(--facility-price-background);
 }

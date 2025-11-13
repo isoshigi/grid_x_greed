@@ -21,17 +21,19 @@ const { facilityIds } = storeToRefs(companyStore)
 </template>
 
 <style scoped>
-/* 施設リスト固有のスタイル */
-.facility-list h2 {
-  color: var(--text-label-color);
-  border-bottom: 3px solid var(--facility-title-color);
-}
-
+/* Facility List Container */
 .facility-list {
   flex: 1;
   min-width: 0;
 }
 
+/* List Title */
+.facility-list h2 {
+  color: var(--text-label-color);
+  border-bottom-color: var(--facility-title-color);
+}
+
+/* Cards Grid */
 .facility-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
