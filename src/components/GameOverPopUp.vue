@@ -19,51 +19,56 @@ function restart() {
 </template>
 
 <style scoped>
+/* Overlay */
 .game-over-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: var(--overlay-background);
   display: flex;
   align-items: center;
   justify-content: center;
+  background: var(--overlay-background);
   z-index: 9999;
 }
 
+/* Game Over Card */
 .game-over-card {
-  border-radius: 8px;
-  padding: 2rem 3rem;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-  text-align: center;
-  border: 2px solid var(--gameover-border-color);
-  background-color: var(--gameover-background-color);
-  color: var(--gameover-text-color);
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding: 2rem 3rem;
+  border: 2px solid var(--gameover-border-color);
+  border-radius: 8px;
+  background-color: var(--gameover-background-color);
+  color: var(--gameover-text-color);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  text-align: center;
 }
 
+/* Title */
 .game-over-card h2 {
   font-size: 1.5rem;
   font-weight: bold;
   margin-bottom: 1.5rem;
-  border-bottom: 3px solid var(--gameover-title-color);
   padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--gameover-title-color);
   color: var(--gameover-title-color);
 }
 
+/* Restart Button */
 .game-over-card button {
   width: 100%;
   padding: 0.8rem;
+  margin-top: 1rem;
   border: 2px solid var(--gameover-button-border);
   border-radius: 6px;
-  font-weight: bold;
   background-color: var(--gameover-button-background);
   color: var(--gameover-button-color);
+  font-weight: bold;
   transition: all 0.3s ease;
-  margin-top: 1rem;
+  cursor: pointer;
 }
 
 .game-over-card button:hover {

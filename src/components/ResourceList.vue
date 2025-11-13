@@ -24,12 +24,13 @@ const resourceIds = computed(() => Object.keys(resources.value))
 </template>
 
 <style scoped>
-/* 資源リスト固有のスタイル */
+/* List Title */
 .resource-list h2 {
   color: var(--text-label-color);
-  border-bottom: 3px solid var(--resource-title-color);
+  border-bottom-color: var(--resource-title-color);
 }
 
+/* Cards Container */
 .resource-cards {
   display: flex;
   flex-direction: column;

@@ -26,21 +26,24 @@ const totalConsumptionPerSec = computed(() => totalConsumptions.value[props.reso
 </template>
 
 <style scoped>
-/* 資源カード固有のスタイル */
+/* Resource Card Theme */
 .resource-card {
   border-color: var(--resource-border-color);
   background-color: var(--resource-background-color);
 }
 
+/* Title */
 h2 {
   font-size: 1.3rem;
   color: var(--resource-title-color);
 }
 
+/* Info Section */
 .resource-info {
   gap: 0.5rem;
 }
 
+/* Production/Consumption Background */
 .production {
   background-color: var(--resource-production-color);
 }
