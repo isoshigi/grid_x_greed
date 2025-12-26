@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { loadAssets } from "@/composable/assetLoader"
-import { startTick } from "@/composable/tickStarter"
+import { useAssetLoader } from "@/composable/useAssetLoader"
+import { useGameTick } from "@/composable/useGameTick"
 import { onMounted } from "vue"
 import TheHeader from "./components/TheHeader.vue"
 import ResourceList from "./components/ResourceList.vue"
@@ -11,6 +11,8 @@ import FloodLightBackground from "./components/FloodLightBackground.vue"
 import { useGameStore } from "@/stores"
 
 const gameStore = useGameStore()
+const { loadAssets } = useAssetLoader()
+const { startTick } = useGameTick()
 
 onMounted(() => {
   loadAssets()
